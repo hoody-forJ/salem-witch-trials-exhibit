@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wealth, Land, and Resentment | What Caused the Salem Witch Trials (1692)</title>
+  <meta name="description" content="Interactive digital NHD-style historical exhibit arguing that social and economic tensions in Salem Village were the main cause of the 1692 Salem witch trials.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-title" class="skip-link visually-hidden">Skip to exhibit content</a>
+
+  <!-- Scroll Progress Indicator (CSS scroll-timeline + JS fallback) -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Live announcer for keyboard & filter feedback -->
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Persistent Archival Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <span class="brand-seal" aria-hidden="true">1692</span>
+        <div class="brand-text">
+          <span class="brand-eyebrow">Digital NHD Historical Exhibit</span>
+          <span class="brand-name">Salem Village Archive</span>
+        </div>
+      </div>
+
+      <nav class="station-nav" aria-label="Exhibit sections">
+        <ul role="list" class="station-list" id="station-nav-list">
+          <li><a href="#hero" data-station="hero" class="station-link is-active"><kbd>1</kbd> Thesis</a></li>
+          <li><a href="#evidence-1" data-station="evidence-1" class="station-link"><kbd>2</kbd> Ev. 1</a></li>
+          <li><a href="#evidence-2" data-station="evidence-2" class="station-link"><kbd>3</kbd> Ev. 2</a></li>
+          <li><a href="#evidence-3" data-station="evidence-3" class="station-link"><kbd>4</kbd> Map</a></li>
+          <li><a href="#evidence-4" data-station="evidence-4" class="station-link"><kbd>5</kbd> Data</a></li>
+          <li><a href="#counterargument" data-station="counterargument" class="station-link"><kbd>6</kbd> Counter</a></li>
+          <li><a href="#why-it-matters" data-station="why-it-matters" class="station-link"><kbd>7</kbd> Period 2</a></li>
+          <li><a href="#works-cited" data-station="works-cited" class="station-link"><kbd>8</kbd> Cited</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="toggle-overview-btn" class="tool-btn" aria-pressed="false" aria-label="Toggle Poster Board Overview mode (Shortcut O)">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Poster View</span>
+          <kbd class="btn-kbd">O</kbd>
+        </button>
+        <button type="button" id="open-shortcuts-btn" class="tool-btn tool-btn-subtle" aria-label="Open keyboard shortcuts guide (Shortcut ?)">
+          <span aria-hidden="true">?</span>
+          <span class="hide-sm">Keys</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Poster Board Overview Banner (visible only in Overview Mode) -->
+  <div id="overview-banner" class="overview-banner" hidden>
+    <div class="overview-banner-inner">
+      <div>
+        <strong>NHD Poster Board Overview Mode</strong>
+        <span>Click any panel below to inspect its interactive visual and evidence in full view, or press <kbd>O</kbd> / <kbd>Esc</kbd> to return.</span>
+      </div>
+      <button type="button" id="exit-overview-btn" class="action-btn action-btn-primary">Return to Exhibit</button>
+    </div>
+  </div>
+
+  <main id="exhibit-main" class="exhibit-main">
+    <!-- =====================================================
+         STATION 1: TITLE, CENTRAL QUESTION & THESIS
+    ====================================================== -->
+    <section id="hero" class="exhibit-section broadside-hero" data-station="hero" data-poster-slot="header">
+      <div class="section-shell">
+        <div class="broadside-frame">
+          <div class="broadside-topbar">
+            <span>COLONIAL MASSACHUSETTS BAY · 1692–1693</span>
+            <span class="ornament-dot" aria-hidden="true">✦</span>
+            <span>APUSH PERIOD 2 HISTORICAL ARGUMENT</span>
+          </div>
+
+          <div class="central-question-pill">
+            <span class="pill-label">Central Question</span>
+            <span class="pill-text">What really caused the Salem witch trials?</span>
+          </div>
+
+          <h1 id="main-title" tabindex="-1" class="hero-title">
+            Wealth, Land, and Resentment:<br>
+            <span class="hero-title-sub">What Caused the Salem Witch Trials</span>
+          </h1>
+
+          <div class="hero-divider" aria-hidden="true">
+            <span class="rule-line"></span>
+            <span class="rule-emblem">❧</span>
+            <span class="rule-line"></span>
+          </div>
+
+          <div class="thesis-box">
+            <div class="thesis-label-row">
+              <span class="section-kicker kicker-crimson">Thesis Statement</span>
+              <span class="thesis-tag">Core Historical Argument</span>
+            </div>
+            <p class="thesis-text">
+              Social and economic tensions in Salem Village were the main cause of the Salem witch trials. Conflicts over land, taxes, and wealth between rural farmers and wealthier commercial neighbors, along with bias against poor or property-owning women, determined who faced accusations in 1692.
+            </p>
+          </div>
+
+          <!-- Interactive Thesis Pillars (click to jump to proof) -->
+          <div class="pillar-grid" aria-label="Explore the three pillars of the thesis">
+            <button type="button" class="pillar-card" data-jump="evidence-1">
+              <span class="pillar-num">Pillar I · Land &amp; Taxes</span>
+              <strong class="pillar-title">Putnam vs. Porter Divide</strong>
+              <span class="pillar-desc">Western farmers accused eastern commercial rivals after the Oct 1691 tax revolt.</span>
+              <span class="pillar-cta">Inspect Primary Source &amp; Map →</span>
+            </button>
+            <button type="button" class="pillar-card" data-jump="evidence-2">
+              <span class="pillar-num">Pillar II · Poverty Bias</span>
+              <strong class="pillar-title">Targeting the Powerless First</strong>
+              <span class="pillar-desc">Homeless, indebted outcasts like Sarah Good gave accusers early credibility.</span>
+              <span class="pillar-cta">Inspect Court Transcript →</span>
+            </button>
+            <button type="button" class="pillar-card" data-jump="evidence-4">
+              <span class="pillar-num">Pillar III · Gender &amp; Property</span>
+              <strong class="pillar-title">~80% Accused Were Women</strong>
+              <span class="pillar-desc">Both vulnerable poor women and property-owning elders threatened Puritan order.</span>
+              <span class="pillar-cta">Explore Demographics Data →</span>
+            </button>
+          </div>
+
+          <div class="hero-footer-hint">
+            <span>Navigate with mouse or keyboard:</span>
+            <span class="key-hint"><kbd>←</kbd><kbd>→</kbd> Step sections</span>
+            <span class="key-hint"><kbd>1</kbd>–<kbd>8</kbd> Jump</span>
+            <span class="key-hint"><kbd>O</kbd> Poster Board View</span>
+            <span class="key-hint"><kbd>?</kbd> All shortcuts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STATION 2: EVIDENCE 1 (PRIMARY SOURCE 1)
+    ====================================================== -->
+    <section id="evidence-1" class="exhibit-section" data-station="evidence-1" data-poster-slot="ev1">
+      <div class="section-shell">
+        <div class="section-header">
+          <div class="kicker-row">
+            <span class="section-kicker kicker-indigo">Evidence 1</span>
+            <span class="section-meta">Primary Source 1 · Family &amp; Property Rivalries</span>
+          </div>
+          <h2 class="section-title">When Land Disputes Turned a Respected Church Member Into a Target</h2>
+        </div>
+
+        <div class="two-col-asymmetric">
+          <!-- Interactive Primary Source Document -->
+          <article class="archival-doc-card">
+            <div class="doc-header">
+              <span class="doc-stamp">Archival Exhibit · SWP No. 094</span>
+              <h3 class="doc-citation">Petition for Rebecca Nurse</h3>
+              <p class="doc-meta">
+                Signed by <strong>Israel Porter and 38 Salem Village neighbors</strong>, May 1692
+                <em>(following the March 23, 1692 arrest warrant filed by Edward and Jonathan Putnam)</em>.
+              </p>
+            </div>
+
+            <div class="doc-toolbar" role="group" aria-label="Primary source inspection controls">
+              <span class="toolbar-label">Interactive Quote:</span>
+              <button type="button" class="chip-btn is-active" data-doc-action="nurse-highlights">Highlight Key Clues</button>
+              <button type="button" class="chip-btn" data-doc-action="nurse-clear">Plain Reading</button>
+            </div>
+
+            <blockquote class="primary-quote" id="nurse-quote">
+              “We have known her <button type="button" class="quote-clue" data-doc="nurse" data-clue="many-years" aria-pressed="false">for: many years</button> and according to our observation <button type="button" class="quote-clue" data-doc="nurse" data-clue="life-conversation" aria-pressed="false">her: Life and conversation was According to her profession</button> and <button type="button" class="quote-clue" data-doc="nurse" data-clue="no-grounds" aria-pressed="false">we never had Any: cause or grounds to suspect her</button> of Any such thing as she is nowe Accused of.”
+            </blockquote>
+
+            <div class="clue-inspector" id="nurse-inspector" aria-live="polite">
+              <span class="clue-tag">Click a highlighted phrase above</span>
+              <p class="clue-body">Inspect how 39 Salem Village neighbors — led by wealthy eastern patriarch Israel Porter — testified to Rebecca Nurse’s lifelong reputation to push back against the Putnams’ accusation.</p>
+            </div>
+
+            <!-- Mini Relationship Diagram -->
+            <div class="faction-strip" aria-label="Factional relationship in Rebecca Nurse case">
+              <div class="faction-node node-crimson">
+                <span class="node-role">Accusers · West</span>
+                <strong>Edward &amp; Jonathan Putnam</strong>
+                <small>Rural western farmers; prior land dispute</small>
+              </div>
+              <div class="faction-arrow arrow-crimson" aria-hidden="true">
+                <span>Mar 23 Warrant</span>
+                →
+              </div>
+              <div class="faction-node node-neutral">
+                <span class="node-role">Accused · Age 71</span>
+                <strong>Rebecca Nurse</strong>
+                <small>Respected church member</small>
+              </div>
+              <div class="faction-arrow arrow-indigo" aria-hidden="true">
+                <span>May Petition</span>
+                ←
+              </div>
+              <div class="faction-node node-indigo">
+                <span class="node-role">Defenders · East</span>
+                <strong>Israel Porter + 38</strong>
+                <small>Wealthiest family tied to Salem Town</small>
+              </div>
+            </div>
+          </article>
+
+          <!-- Student Essay Analysis -->
+          <div class="essay-panel">
+            <h3 class="essay-heading">Historical Analysis</h3>
+            <p class="essay-body">
+              Rebecca Nurse was a 71-year-old church member with a good reputation in Salem Village, yet Edward and Jonathan Putnam accused her of witchcraft in March 1692. Her family had been involved in land disputes with the Putnam family, who were farmers in the western part of the village. In response to her arrest, Israel Porter, the head of the wealthiest family connected to Salem Town, led 38 neighbors in signing a petition to defend her character.
+            </p>
+            <div class="why-chose-box">
+              <span class="why-chose-label">Why I Chose This Source</span>
+              <p class="essay-body">
+                I chose this source because it shows that accusations followed family and economic rivalries. Even a respected Puritan woman became a target when her family stood on the opposing side of a local property dispute.
+              </p>
+            </div>
+            <button type="button" class="inline-jump-btn" data-jump="evidence-3" data-map-focus="nurse">
+              View Rebecca Nurse &amp; Putnams on the Interactive Map →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STATION 3: EVIDENCE 2 (PRIMARY SOURCE 2)
+    ====================================================== -->
+    <section id="evidence-2" class="exhibit-section section-tinted" data-station="evidence-2" data-poster-slot="ev2">
+      <div class="section-shell">
+        <div class="section-header">
+          <div class="kicker-row">
+            <span class="section-kicker kicker-crimson">Evidence 2</span>
+            <span class="section-meta">Primary Source 2 · Targeting the Poor</span>
+          </div>
+          <h2 class="section-title">How the Trials Started With Villagers Who Had No Economic Shield</h2>
+        </div>
+
+        <div class="two-col-asymmetric reverse-desktop">
+          <!-- Interactive Primary Source Document -->
+          <article class="archival-doc-card">
+            <div class="doc-header">
+              <span class="doc-stamp">Court Transcript · March 1, 1692</span>
+              <h3 class="doc-citation">Examination of Sarah Good</h3>
+              <p class="doc-meta">
+                Before <strong>Magistrates John Hathorne and Jonathan Corwin</strong>, recorded by <strong>Ezekiel Cheever</strong>, March 1, 1692.
+              </p>
+            </div>
+
+            <div class="doc-toolbar" role="group" aria-label="Sarah Good quote inspection controls">
+              <span class="toolbar-label">Interactive Quote:</span>
+              <button type="button" class="chip-btn is-active" data-doc-action="good-highlights">Highlight Key Clues</button>
+              <button type="button" class="chip-btn" data-doc-action="good-clear">Plain Reading</button>
+            </div>
+
+            <blockquote class="primary-quote primary-quote-large" id="good-quote">
+              “What is it you say when you go <button type="button" class="quote-clue" data-doc="good" data-clue="muttering" aria-pressed="false">muttering away</button> <button type="button" class="quote-clue" data-doc="good" data-clue="persons-houses" aria-pressed="false">from persons' houses?</button>”
+            </blockquote>
+
+            <div class="clue-inspector" id="good-inspector" aria-live="polite">
+              <span class="clue-tag">Click a highlighted phrase above</span>
+              <p class="clue-body">Magistrate John Hathorne’s very first line of questioning shows how poverty, begging, and neighborhood resentment were immediately framed as evidence of witchcraft.</p>
+            </div>
+
+            <!-- Interactive Escalation Mechanism -->
+            <div class="escalation-box">
+              <span class="escalation-label">How Attacking the Poor Fuelled Later Accusations</span>
+              <div class="escalation-steps">
+                <div class="esc-step">
+                  <span class="esc-num">1</span>
+                  <div>
+                    <strong>Low-Risk First Target</strong>
+                    <p>Sarah Good was homeless, deeply in debt, and lacked legal protection — making her easy for the village to condemn.</p>
+                  </div>
+                </div>
+                <div class="esc-step">
+                  <span class="esc-num">2</span>
+                  <div>
+                    <strong>Credibility to Strike Rivals</strong>
+                    <p>Once the earliest accusations succeeded, accusers gained enough authority to target respected, wealthier eastern neighbors.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Student Essay Analysis -->
+          <div class="essay-panel">
+            <h3 class="essay-heading">Historical Analysis</h3>
+            <p class="essay-body">
+              Sarah Good was one of the first three women accused of witchcraft in Salem Village. She was homeless, deeply in debt, and depended on begging from neighbors to feed her family. During her examination on March 1, 1692, Judge John Hathorne focused on her habit of muttering after villagers turned her away from their doors. Villagers resented supporting a poor neighbor who did not fit their expectations of hard work and order.
+            </p>
+            <div class="why-chose-box why-chose-crimson">
+              <span class="why-chose-label">Why I Chose This Source</span>
+              <p class="essay-body">
+                I chose this record because it shows how the trials started with people who had no money or social protection. Attacking an unpopular beggar made the first accusations easy for the community to accept, which gave the accusers enough credibility to target wealthier neighbors later.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STATION 4: EVIDENCE 3 (VISUAL 1: INTERACTIVE MAP)
+    ====================================================== -->
+    <section id="evidence-3" class="exhibit-section" data-station="evidence-3" data-poster-slot="ev3">
+      <div class="section-shell">
+        <div class="section-header">
+          <div class="kicker-row">
+            <span class="section-kicker kicker-brass">Evidence 3 · Visual 1 (Interactive Map)</span>
+            <span class="section-meta">Geographic &amp; Economic Divide of 1692</span>
+          </div>
+          <h2 class="section-title">Geographic Divide of the 1692 Salem Witch Trials</h2>
+          <p class="section-subtitle">
+            Explore how accusers clustered in poorer western farms while accused residents and defenders lived near Ipswich Road and commercial Salem Town. Click any filter, landmark, or household dot below.
+          </p>
+        </div>
+
+        <div class="visual-card">
+          <!-- Interactive Map Controls -->
+          <div class="visual-toolbar" role="toolbar" aria-label="Map filter controls">
+            <div class="filter-group" role="group" aria-label="Filter households">
+              <button type="button" class="filter-btn is-active" data-map-filter="all" aria-pressed="true">All Households</button>
+              <button type="button" class="filter-btn filter-crimson" data-map-filter="accuser" aria-pressed="false">Accusers (West)</button>
+              <button type="button" class="filter-btn filter-indigo" data-map-filter="accused" aria-pressed="false">Accused &amp; Defenders (East)</button>
+            </div>
+            <div class="filter-group" role="group" aria-label="Map analytical overlays">
+              <button type="button" class="filter-btn filter-brass" id="toggle-arcs-btn" aria-pressed="true">Case Connections</button>
+              <button type="button" class="filter-btn" id="toggle-economic-btn" aria-pressed="false">Tax &amp; Trade Overlay</button>
+            </div>
+          </div>
+
+          <div class="map-workspace">
+            <!-- Hand-crafted Interactive Cartographic SVG -->
+            <figure class="map-stage">
+              <svg id="salem-map-svg" class="salem-map-svg" viewBox="0 0 880 490" role="img" aria-labelledby="map-svg-title map-svg-desc">
+                <title id="map-svg-title">Interactive Map of the Geographic and Economic Divide in 1692 Salem Village</title>
+                <desc id="map-svg-desc">Schematic map adapted from Paul Boyer and Stephen Nissenbaum showing accuser households concentrated in rural Western Salem Village and accused and defender households concentrated in wealthier Eastern Salem Village near Ipswich Road and Salem Town.</desc>
+                <defs>
+                  <pattern id="west-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                    <line x1="0" y1="0" x2="0" y2="12" stroke="#9B2226" stroke-opacity="0.06" stroke-width="2" />
+                  </pattern>
+                  <pattern id="east-hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+                    <line x1="0" y1="0" x2="0" y2="14" stroke="#1D3E63" stroke-opacity="0.06" stroke-width="2" />
+                  </pattern>
+                  <marker id="arrow-crimson-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B2226" />
+                  </marker>
+                  <marker id="arrow-indigo-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D3E63" />
+                  </marker>
+                </defs>
+
+                <!-- Base Parchment Canvas -->
+                <rect x="0" y="0" width="880" height="490" rx="8" fill="#FAF4E8" />
+
+                <!-- Western Salem Village Zone -->
+                <polygon points="30,44 432,44 468,424 30,424" fill="#FBECE8" fill-opacity="0.72" />
+                <polygon points="30,44 432,44 468,424 30,424" fill="url(#west-hatch)" />
+
+                <!-- Eastern Salem Village Zone -->
+                <polygon points="432,44 744,44 636,424 468,424" fill="#EBF1F7" fill-opacity="0.75" />
+                <polygon points="432,44 744,44 636,424 468,424" fill="url(#east-hatch)" />
+
+                <!-- Salem Town Commercial Port Zone -->
+                <polygon points="744,44 854,44 854,424 636,424" fill="#D5E3F0" fill-opacity="0.88" />
+                <!-- Subtle coastal harbor waves -->
+                <path d="M815,355 Q828,348 841,355 T854,355" fill="none" stroke="#1D3E63" stroke-opacity="0.2" stroke-width="1.5"/>
+                <path d="M800,375 Q816,368 832,375 T854,375" fill="none" stroke="#1D3E63" stroke-opacity="0.2" stroke-width="1.5"/>
+                <path d="M788,395 Q806,388 824,395 T854,395" fill="none" stroke="#1D3E63" stroke-opacity="0.2" stroke-width="1.5"/>
+
+                <!-- Outer Village Boundary -->
+                <polygon points="30,44 744,44 636,424 30,424" fill="none" stroke="#4A433B" stroke-width="1.5" stroke-dasharray="6 4" />
+
+                <!-- Factional & Economic Divide Line -->
+                <line x1="432" y1="44" x2="468" y2="424" stroke="#2E2721" stroke-width="2" stroke-dasharray="7 5" />
+
+                <!-- Economic & Tax Overlay Layer (toggled) -->
+                <g id="map-economic-layer" class="map-overlay-layer" opacity="0">
+                  <rect x="46" y="378" width="232" height="34" rx="4" fill="#9B2226" fill-opacity="0.14" stroke="#9B2226" stroke-dasharray="3 3"/>
+                  <text x="162" y="399" text-anchor="middle" class="map-overlay-tag" fill="#7B181B">Shrinking Farm Plots · Pro-Parris Tax</text>
+
+                  <rect x="478" y="378" width="168" height="34" rx="4" fill="#1D3E63" fill-opacity="0.14" stroke="#1D3E63" stroke-dasharray="3 3"/>
+                  <text x="562" y="399" text-anchor="middle" class="map-overlay-tag" fill="#142C47">Oct 1691 Tax Refusal Zone</text>
+
+                  <!-- Trade corridor glow along Ipswich Road -->
+                  <line x1="744" y1="44" x2="636" y2="424" stroke="#C88D3B" stroke-width="22" stroke-opacity="0.22" stroke-linecap="round"/>
+                </g>
+
+                <!-- Ipswich Road (Main Trade Route) -->
+                <g class="map-road-group" data-landmark="ipswich" tabindex="0" role="button" aria-label="Inspect Ipswich Road trade route">
+                  <line x1="744" y1="44" x2="636" y2="424" stroke="#7A4F1E" stroke-width="8" stroke-linecap="round"/>
+                  <line x1="744" y1="44" x2="636" y2="424" stroke="#E7D3B0" stroke-width="2" stroke-dasharray="8 6"/>
+                  <g transform="translate(692, 240) rotate(-74)">
+                    <rect x="-80" y="-15" width="160" height="28" rx="4" fill="#FBF7EE" stroke="#9A6B2F" stroke-width="1.2"/>
+                    <text x="0" y="-2" text-anchor="middle" class="map-road-label">Ipswich Road</text>
+                    <text x="0" y="9" text-anchor="middle" class="map-road-sublabel">(Main Trade Route)</text>
+                  </g>
+                </g>
+
+                <!-- Region Titles -->
+                <text x="434" y="28" text-anchor="middle" class="map-banner-title">Factional &amp; Economic Divide</text>
+
+                <text x="230" y="74" text-anchor="middle" class="map-zone-title zone-west">WESTERN SALEM VILLAGE</text>
+                <text x="230" y="92" text-anchor="middle" class="map-zone-sub">Rural farming area · Lower wealth</text>
+                <text x="230" y="106" text-anchor="middle" class="map-zone-sub">Putnam family &amp; pro-Parris faction</text>
+
+                <text x="568" y="74" text-anchor="middle" class="map-zone-title zone-east">EASTERN SALEM VILLAGE</text>
+                <text x="568" y="92" text-anchor="middle" class="map-zone-sub">Near trade routes · Higher wealth</text>
+                <text x="568" y="106" text-anchor="middle" class="map-zone-sub">Porter family &amp; anti-Parris faction</text>
+
+                <g class="map-zone-btn" data-landmark="salem-town" tabindex="0" role="button" aria-label="Inspect Salem Town commercial port">
+                  <text x="794" y="114" text-anchor="middle" class="map-zone-title zone-port">SALEM</text>
+                  <text x="794" y="132" text-anchor="middle" class="map-zone-title zone-port">TOWN</text>
+                  <text x="794" y="152" text-anchor="middle" class="map-zone-sub">Wealthy port &amp;</text>
+                  <text x="794" y="166" text-anchor="middle" class="map-zone-sub">commercial center</text>
+                  <text x="794" y="180" text-anchor="middle" class="map-zone-sub">(Merchants, shipping,</text>
+                  <text x="794" y="194" text-anchor="middle" class="map-zone-sub">courts)</text>
+                </g>
+
+                <!-- Household Dots Container (populated by JS) -->
+                <g id="map-households-layer"></g>
+
+                <!-- Key Landmark Callouts & Meetinghouse -->
+                <g id="map-landmarks-layer">
+                  <!-- Meetinghouse / Parris Parsonage Square -->
+                  <g class="landmark-pin" data-landmark="meetinghouse" tabindex="0" role="button" aria-label="Inspect Meetinghouse and Parris Parsonage">
+                    <rect x="378" y="220" width="16" height="16" rx="2" fill="#1C1917" stroke="#FBF7EE" stroke-width="2"/>
+                    <line x1="378" y1="236" x2="310" y2="286" stroke="#1C1917" stroke-width="1.3"/>
+                    <rect x="218" y="286" width="142" height="36" rx="4" fill="#FBF7EE" stroke="#1C1917" stroke-width="1.2"/>
+                    <text x="289" y="301" text-anchor="middle" class="map-callout-title">Meetinghouse &amp;</text>
+                    <text x="289" y="314" text-anchor="middle" class="map-callout-sub">Parris Parsonage</text>
+                  </g>
+
+                  <!-- Putnam Family Cluster Callout -->
+                  <g class="landmark-pin" data-landmark="putnam" tabindex="0" role="button" aria-label="Inspect Putnam Family Cluster">
+                    <circle cx="205" cy="158" r="11" fill="none" stroke="#9B2226" stroke-width="2" class="pin-ring"/>
+                    <line x1="198" y1="168" x2="148" y2="222" stroke="#9B2226" stroke-width="1.4"/>
+                    <rect x="80" y="222" width="128" height="36" rx="4" fill="#FDECEC" stroke="#9B2226" stroke-width="1.3"/>
+                    <text x="144" y="237" text-anchor="middle" class="map-callout-title" fill="#8B1D20">Putnam Family</text>
+                    <text x="144" y="250" text-anchor="middle" class="map-callout-sub" fill="#8B1D20">Cluster (West)</text>
+                  </g>
+
+                  <!-- Rebecca Nurse & Israel Porter Callout -->
+                  <g class="landmark-pin" data-landmark="nurse" tabindex="0" role="button" aria-label="Inspect Rebecca Nurse Homestead">
+                    <circle cx="576" cy="244" r="12" fill="none" stroke="#1D3E63" stroke-width="2" class="pin-ring"/>
+                  </g>
+                  <g class="landmark-pin" data-landmark="porter" tabindex="0" role="button" aria-label="Inspect Israel Porter Estate">
+                    <circle cx="516" cy="274" r="11" fill="none" stroke="#1D3E63" stroke-width="2" class="pin-ring"/>
+                  </g>
+                </g>
+
+                <!-- Case Connection Arcs Layer (rendered above markers so pills never get obscured) -->
+                <g id="map-arcs-layer" class="map-arcs-layer">
+                  <!-- Accusation Arc: Putnam Cluster -> Rebecca Nurse -->
+                  <path d="M 213 152 Q 406 80 568 235" fill="none" stroke="#9B2226" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arrow-crimson-head)" class="arc-animated"/>
+                  <rect x="348" y="114" width="166" height="22" rx="11" fill="#FDECEC" stroke="#9B2226" stroke-width="1.2"/>
+                  <text x="431" y="128.5" text-anchor="middle" class="map-arc-label" fill="#8B1D20">Mar 23: Putnam Accuses Nurse</text>
+
+                  <!-- Defense Arc: Israel Porter -> Rebecca Nurse -->
+                  <path d="M 526 270 Q 550 264 567 251" fill="none" stroke="#1D3E63" stroke-width="2.5" marker-end="url(#arrow-indigo-head)"/>
+                  <rect x="444" y="294" width="150" height="22" rx="11" fill="#EAF1F8" stroke="#1D3E63" stroke-width="1.2"/>
+                  <text x="519" y="308.5" text-anchor="middle" class="map-arc-label" fill="#173250">May: Porter + 38 Defend</text>
+                </g>
+
+                <!-- Compass Rose -->
+                <g transform="translate(808, 304)" aria-hidden="true">
+                  <line x1="0" y1="-22" x2="0" y2="22" stroke="#4A433B" stroke-width="1.4"/>
+                  <line x1="-22" y1="0" x2="22" y2="0" stroke="#4A433B" stroke-width="1.4"/>
+                  <polygon points="0,-24 -4,-14 4,-14" fill="#1C1917"/>
+                  <text x="0" y="-29" text-anchor="middle" class="compass-text">N</text>
+                  <text x="0" y="36" text-anchor="middle" class="compass-text">S</text>
+                  <text x="-31" y="4" text-anchor="middle" class="compass-text">W</text>
+                  <text x="31" y="4" text-anchor="middle" class="compass-text">E</text>
+                </g>
+
+                <!-- Map Legend Strip -->
+                <g transform="translate(30, 442)">
+                  <rect x="0" y="0" width="824" height="36" rx="6" fill="#FBF7EE" stroke="#D8CBB8" stroke-width="1"/>
+                  <circle cx="24" cy="18" r="5.5" fill="#9B2226"/>
+                  <text x="38" y="22" class="map-legend-text">Accuser Households (West)</text>
+
+                  <polygon points="296,12 302,24 290,24" fill="#1D3E63"/>
+                  <text x="312" y="22" class="map-legend-text">Accused &amp; Defender Households (East)</text>
+
+                  <rect x="614" y="13" width="10" height="10" fill="#1C1917"/>
+                  <text x="632" y="22" class="map-legend-text">Meetinghouse / Parsonage</text>
+                </g>
+              </svg>
+              <figcaption class="visual-caption">
+                Source: Schematic adapted from Paul Boyer &amp; Stephen Nissenbaum, <em>Salem Possessed: The Social Origins of Witchcraft</em> (Harvard Univ. Press, 1974).
+              </figcaption>
+            </figure>
+
+            <!-- Archival Field Dossier Panel (updates on click/focus) -->
+            <aside class="dossier-panel" aria-label="Selected map landmark details">
+              <div class="dossier-header">
+                <span class="dossier-kicker">Interactive Field Notes</span>
+                <span id="dossier-badge" class="dossier-badge badge-crimson">Accuser Faction · West</span>
+              </div>
+              <h3 id="dossier-title" class="dossier-title">Putnam Family Cluster (West)</h3>
+
+              <dl class="dossier-list">
+                <div class="dossier-item">
+                  <dt>Economic Profile</dt>
+                  <dd id="dossier-econ">Struggling inland farmers relying on shrinking agricultural land; sought independence from Salem Town.</dd>
+                </div>
+                <div class="dossier-item">
+                  <dt>Role in 1692</dt>
+                  <dd id="dossier-role">Edward and Jonathan Putnam filed the March 23, 1692 arrest warrant against Rebecca Nurse; Putnam family members drove dozens of accusations.</dd>
+                </div>
+                <div class="dossier-item dossier-highlight">
+                  <dt>Connection to Thesis</dt>
+                  <dd id="dossier-thesis">Shows how economically frustrated western farmers led the accusations against wealthier or rival neighbors.</dd>
+                </div>
+              </dl>
+
+              <div class="landmark-switcher">
+                <span class="switcher-label">Quick-Inspect Landmarks:</span>
+                <div class="landmark-pills" id="landmark-pills"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Student Essay Analysis for Evidence 3 -->
+        <div class="essay-panel essay-wide">
+          <h3 class="essay-heading">Evidence 3 Analysis — Why the Map Proves an Economic Boundary</h3>
+          <p class="essay-body">
+            Years before the trials began, Salem Village was split into two opposing groups over money and local power. Residents in the western side of the village were mostly struggling farmers, led by the Putnam family, who relied on agriculture and wanted independence from Salem Town. Residents in the eastern side lived near Ipswich Road and Salem Town, where trade and commerce brought greater wealth, and many of them allied with the Porter family. In October 1691, an anti-Parris committee made up mostly of eastern residents refused to pay local taxes for Reverend Samuel Parris's salary and firewood. When historians Paul Boyer and Stephen Nissenbaum mapped the 1692 trials, they found a clear geographic pattern: most accusers lived in the poorer western farms, while most accused residents lived in the wealthier eastern area near Salem Town.
+          </p>
+          <div class="why-chose-box why-chose-brass">
+            <span class="why-chose-label">Why I Chose This Evidence</span>
+            <p class="essay-body">
+              I chose this evidence because the map proves that the accusations followed a pre-existing economic boundary across the village.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STATION 5: EVIDENCE 4 (VISUAL 2: INTERACTIVE CHARTS)
+    ====================================================== -->
+    <section id="evidence-4" class="exhibit-section section-tinted" data-station="evidence-4" data-poster-slot="ev4">
+      <div class="section-shell">
+        <div class="section-header">
+          <div class="kicker-row">
+            <span class="section-kicker kicker-crimson">Evidence 4 · Visual 2 (Interactive Data)</span>
+            <span class="section-meta">Who Was Targeted? Demographics of 1692–1693</span>
+          </div>
+          <h2 class="section-title">Who Was Targeted? Demographics of the Salem Witch Trials</h2>
+          <p class="section-subtitle">
+            Click or hover over any chart segment or bar to inspect exact figures and see how gender and economic vulnerability intersected.
+          </p>
+        </div>
+
+        <div class="visual-card">
+          <div class="charts-grid">
+            <!-- Chart A: Interactive Donut -->
+            <div class="chart-panel">
+              <div class="chart-panel-head">
+                <h3 class="chart-title">A. Accused Individuals by Gender</h3>
+                <span class="chart-hint">Click slice to filter outcomes</span>
+              </div>
+              <div class="donut-wrap">
+                <svg id="gender-donut-svg" class="donut-svg" viewBox="0 0 260 260" role="img" aria-label="Donut chart showing roughly 80 percent of more than 200 accused individuals were women and 20 percent were men">
+                  <!-- Populated by JS -->
+                </svg>
+                <div class="donut-center" aria-live="polite">
+                  <span id="donut-center-value" class="donut-value">200+</span>
+                  <span id="donut-center-label" class="donut-label">Total Accused<br>(1692–1693)</span>
+                </div>
+              </div>
+              <div class="donut-legend" role="group" aria-label="Select gender group">
+                <button type="button" class="legend-pill is-active" data-gender-filter="all" aria-pressed="true">All (200+)</button>
+                <button type="button" class="legend-pill pill-crimson" data-gender-filter="women" aria-pressed="false">Women (~80%)</button>
+                <button type="button" class="legend-pill pill-indigo" data-gender-filter="men" aria-pressed="false">Men (~20%)</button>
+              </div>
+            </div>
+
+            <!-- Chart B: Interactive Horizontal Bars -->
+            <div class="chart-panel">
+              <div class="chart-panel-head">
+                <h3 class="chart-title">B. Executions and Jail Deaths (1692–1693)</h3>
+                <span class="chart-hint">20 Executed Total · 14 Women (70%) · 6 Men (30%)</span>
+              </div>
+              <div id="outcomes-bars" class="bars-stack" role="group" aria-label="Executions and jail deaths breakdown">
+                <!-- Populated by JS -->
+              </div>
+              <div id="outcome-detail-card" class="outcome-detail" aria-live="polite">
+                <strong id="outcome-detail-title">20 Executed Total + At Least 5 Jail Deaths</strong>
+                <p id="outcome-detail-text">Click any bar above to inspect how gender, legal standing, and property rights shaped the outcomes of the trials.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Two Targeted Profiles Switcher -->
+          <div class="profiles-band">
+            <div class="profiles-head">
+              <div>
+                <span class="section-kicker kicker-crimson">Core Pattern Behind the Numbers</span>
+                <h3 class="profiles-title">Two Economic Groups of Women Targeted in 1692</h3>
+              </div>
+              <div class="profile-toggle" role="tablist" aria-label="Compare targeted economic groups of women">
+                <button type="button" role="tab" id="tab-prof-both" aria-selected="true" class="tab-btn is-active" data-profile="both">Compare Both</button>
+                <button type="button" role="tab" id="tab-prof-marg" aria-selected="false" class="tab-btn" data-profile="marginalized">Poor / Marginalized</button>
+                <button type="button" role="tab" id="tab-prof-prop" aria-selected="false" class="tab-btn" data-profile="property">Property-Owning Elders</button>
+              </div>
+            </div>
+            <div id="profiles-cards" class="profiles-cards">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Accessible Data Table Alternative (Modern Web Guidance) -->
+          <details class="accessible-table-disclosure">
+            <summary>View Accessible Data Table &amp; Source Notes</summary>
+            <div class="table-wrap">
+              <table>
+                <caption>Demographics and Outcomes of the Salem Witch Trials (1692–1693)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Category</th>
+                    <th scope="col">Metric / Count</th>
+                    <th scope="col">Historical Significance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Total Accused (Women)</th>
+                    <td>~80% of 200+</td>
+                    <td>Disproportionately poor/enslaved women and older property-holding women</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Total Accused (Men)</th>
+                    <td>~20% of 200+</td>
+                    <td>Often family members, defenders, or landholders</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Hanged (Women)</th>
+                    <td>14</td>
+                    <td>70% of all 20 executed individuals</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Hanged (Men)</th>
+                    <td>5</td>
+                    <td>25% of all 20 executed individuals</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Pressed to Death (Giles Corey)</th>
+                    <td>1</td>
+                    <td>Refused to enter a plea, protecting estate inheritance</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Died in Jail</th>
+                    <td>5+ (at least)</td>
+                    <td>Fatalities during imprisonment</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <p class="visual-caption">
+            Sources: Massachusetts Archives Digital Repository (~80% women accused); Salem Witch Museum &amp; Washington State University (execution records).
+          </p>
+        </div>
+
+        <!-- Student Essay Analysis for Evidence 4 -->
+        <div class="essay-panel essay-wide">
+          <h3 class="essay-heading">Evidence 4 Analysis — Gender &amp; Economic Status</h3>
+          <p class="essay-body">
+            Court and archive records from Massachusetts show that nearly 80 percent of the people accused during the Salem witch trials were women. Out of the 19 people hanged, 14 were women and 5 were men, while one additional man, Giles Corey, was pressed to death for refusing to enter a plea. Many of the accused women fell into two clear economic groups. Some were poor, unmarried, or enslaved women, such as Sarah Good and Tituba, who lacked legal or financial power to defend themselves. Others were older women, such as Bridget Bishop and Rebecca Nurse, who owned property, ran businesses, or stood to inherit land without a male heir. Under Puritan customs, land and authority were expected to pass through men.
+          </p>
+          <div class="why-chose-box why-chose-crimson">
+            <span class="why-chose-label">Why I Chose This Evidence</span>
+            <p class="essay-body">
+              I chose this statistical evidence because it shows that gender and economic status shaped who neighbors viewed as a threat.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STATION 6: COUNTERARGUMENT + VISUAL 3 (TIMELINE)
+    ====================================================== -->
+    <section id="counterargument" class="exhibit-section" data-station="counterargument" data-poster-slot="counter">
+      <div class="section-shell">
+        <div class="section-header">
+          <div class="kicker-row">
+            <span class="section-kicker kicker-indigo">Counterargument &amp; Rebuttal</span>
+            <span class="section-meta">Visual 3 · Interactive 1630–1693 Belief vs. Timing Timeline</span>
+          </div>
+          <h2 class="section-title">What About Puritan Religious Beliefs?</h2>
+          <p class="section-subtitle">
+            Test the opposing explanation against the historical timeline. Religion made witch trials <em>possible</em> — but it cannot explain <em>why 1692</em> or <em>who was targeted</em>.
+          </p>
+        </div>
+
+        <!-- Debate Comparison Tabs -->
+        <div class="debate-shell">
+          <div class="debate-tabs" role="tablist" aria-label="Counterargument comparison views">
+            <button type="button" role="tab" id="debate-tab-both" aria-selected="true" aria-controls="debate-panel" class="tab-btn is-active" data-debate="both">Side-by-Side Debate</button>
+            <button type="button" role="tab" id="debate-tab-opposing" aria-selected="false" aria-controls="debate-panel" class="tab-btn" data-debate="opposing">Opposing View: Religion</button>
+            <button type="button" role="tab" id="debate-tab-rebuttal" aria-selected="false" aria-controls="debate-panel" class="tab-btn" data-debate="rebuttal">My Rebuttal: Economics</button>
+          </div>
+
+          <div id="debate-panel" role="tabpanel" class="debate-grid" data-view="both">
+            <article class="debate-card debate-opposing">
+              <span class="debate-tag tag-opposing">Opposing Explanation</span>
+              <h3>Puritan Religious Beliefs Were the Main Cause</h3>
+              <p class="essay-body">
+                Some historians argue that Puritan religious beliefs were the main cause of the Salem witch trials. Puritans took the Bible literally, believed the Devil actively worked in their communities, and worried that declining church membership would bring God's punishment. Religious belief was a necessary condition for the trials, since people who did not believe in witchcraft would never have held witch trials.
+              </p>
+              <div class="debate-verdict verdict-concede">
+                <strong>What It Explains:</strong> Why Puritans believed witches were real (a <em>necessary condition</em>).
+              </div>
+            </article>
+
+            <article class="debate-card debate-rebuttal">
+              <span class="debate-tag tag-rebuttal">My Response &amp; Rebuttal</span>
+              <h3>Religion Alone Fails to Explain 1692’s Timing &amp; Targets</h3>
+              <p class="essay-body">
+                Even so, religion alone fails to explain the timing and targets of 1692. Massachusetts Puritans held those same religious beliefs for more than sixty years before the trials without executing twenty people in a single outbreak. If religious fear had been the main driver, accusations would have appeared randomly across the colony. Instead, the crisis broke out right after a bitter tax dispute in Salem Village and consistently targeted economic rivals and poor outcasts.
+              </p>
+              <div class="debate-verdict verdict-prove">
+                <strong>What Economics Explains:</strong> Why the outbreak erupted <em>in 1692</em> right after the Oct 1691 tax dispute, and why it hit <em>specific eastern rivals &amp; poor outcasts</em>.
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Visual 3: Interactive 1630–1693 Timeline -->
+        <div class="visual-card timeline-card">
+          <div class="timeline-header">
+            <div>
+              <span class="section-kicker kicker-brass">Visual 3 · Cause vs. Timing Evidence</span>
+              <h3 class="chart-title">1630–1693: Constant Religious Belief vs. Economic Flashpoint</h3>
+            </div>
+            <div class="timeline-controls">
+              <button type="button" id="tl-prev" class="mini-nav-btn" aria-label="Previous timeline milestone">← Prev</button>
+              <span id="tl-counter" class="tl-counter">2 / 6</span>
+              <button type="button" id="tl-next" class="mini-nav-btn" aria-label="Next timeline milestone">Next →</button>
+            </div>
+          </div>
+
+          <!-- Constant Religious Belief Background Band -->
+          <div class="constant-belief-band" aria-hidden="true">
+            <span>CONSTANT FOR 60+ YEARS: Puritan Literal Belief in the Devil &amp; Witchcraft (1630 → 1693)</span>
+          </div>
+
+          <!-- Interactive Milestone Track -->
+          <div id="timeline-track" class="timeline-track" role="tablist" aria-label="1630 to 1693 timeline milestones">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Active Milestone Analytical Card -->
+          <div id="timeline-detail" class="timeline-detail" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STATION 7: WHY IT MATTERS (APUSH PERIOD 2)
+    ====================================================== -->
+    <section id="why-it-matters" class="exhibit-section section-tinted" data-station="why-it-matters" data-poster-slot="why">
+      <div class="section-shell">
+        <div class="section-header">
+          <div class="kicker-row">
+            <span class="section-kicker kicker-brass">Why It Matters</span>
+            <span class="section-meta">APUSH Period 2 (1607–1754) · Economy and Society</span>
+          </div>
+          <h2 class="section-title">A Larger Transformation Across Colonial New England</h2>
+        </div>
+
+        <!-- Interactive Agrarian -> Commercial Transformation Visual -->
+        <div class="shift-visual-card">
+          <div class="shift-toggle-bar" role="group" aria-label="Explore Period 2 economic shift">
+            <button type="button" class="shift-btn is-active" data-shift="both" aria-pressed="true">Compare Both Worlds</button>
+            <button type="button" class="shift-btn" data-shift="agrarian" aria-pressed="false">Inland Farming Villages</button>
+            <button type="button" class="shift-btn" data-shift="commercial" aria-pressed="false">Atlantic Commercial Ports</button>
+          </div>
+
+          <div class="shift-columns" id="shift-columns" data-focus="both">
+            <div class="shift-col shift-agrarian">
+              <span class="shift-era">Older Puritan Order · West Salem Village</span>
+              <h3>Inland Farming Communities</h3>
+              <ul>
+                <li><strong>Shrinking land supplies</strong> as generations divided family farms</li>
+                <li>Reliance on traditional agriculture &amp; tight-knit Puritan communal values</li>
+                <li>Rising anxiety over losing local status, tax control, and economic security</li>
+              </ul>
+            </div>
+
+            <div class="shift-bridge" aria-hidden="true">
+              <span class="bridge-arrow">⟶</span>
+              <span class="bridge-label">Late 1600s<br>Economic Friction</span>
+            </div>
+
+            <div class="shift-col shift-commercial">
+              <span class="shift-era">Emerging Atlantic Economy · Salem Town</span>
+              <h3>Commercial Port Centers</h3>
+              <ul>
+                <li><strong>Expanding wealth</strong> through Atlantic shipping and merchant trade</li>
+                <li>Market-driven priorities weakening older Puritan community cohesion</li>
+                <li>Growing economic inequality between merchant-connected neighbors and inland farmers</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Exact "Why It Matters" Essay -->
+        <div class="essay-panel essay-wide essay-featured">
+          <h3 class="essay-heading">Connecting Salem to APUSH Period 2 (1607–1754)</h3>
+          <p class="essay-body">
+            The Salem witch trials reflect a wider shift in colonial New England during Period 2 (1607–1754). During the late 1600s, Massachusetts moved away from small, isolated Puritan farming towns toward a commercial economy tied to Atlantic trade. Port centers like Salem Town grew wealthier through shipping and merchant activity, while inland farming villages faced shrinking land supplies and rising economic inequality. As commercial wealth weakened traditional Puritan community values, tension grew between older agricultural families and newer merchant-connected neighbors. The trials in 1692 show how economic change can destabilize a society when people blame their neighbors for losing status and security.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STATION 8: WORKS CITED
+    ====================================================== -->
+    <section id="works-cited" class="exhibit-section" data-station="works-cited" data-poster-slot="cited">
+      <div class="section-shell">
+        <div class="section-header">
+          <div class="kicker-row">
+            <span class="section-kicker kicker-ink">Works Cited</span>
+            <span class="section-meta">Primary Archives &amp; Historical Scholarship</span>
+          </div>
+          <h2 class="section-title">Bibliography &amp; Documentary Sources</h2>
+        </div>
+
+        <div class="works-toolbar" role="group" aria-label="Filter bibliography by source type">
+          <button type="button" class="chip-btn is-active" data-cite-filter="all" aria-pressed="true">All Sources (5)</button>
+          <button type="button" class="chip-btn" data-cite-filter="primary" aria-pressed="false">Primary Archives (2)</button>
+          <button type="button" class="chip-btn" data-cite-filter="secondary" aria-pressed="false">Secondary &amp; Museums (3)</button>
+        </div>
+
+        <ul class="works-list" id="works-list">
+          <li class="work-item" data-cite-type="secondary">
+            <span class="cite-badge cite-secondary">Secondary Book</span>
+            <p>
+              Boyer, Paul, and Stephen Nissenbaum. <em>Salem Possessed: The Social Origins of Witchcraft</em>. Harvard University Press, 1974.
+            </p>
+          </li>
+          <li class="work-item" data-cite-type="primary">
+            <span class="cite-badge cite-primary">Primary Source</span>
+            <p>
+              “Examination of Sarah Good, March 1, 1692.” <em>Salem Witch Trials Documentary Archive and Transcription Project</em>, University of Virginia,
+              <a href="https://salem.lib.virginia.edu/d1e132.html" target="_blank" rel="noopener noreferrer">salem.lib.virginia.edu/d1e132.html</a>.
+            </p>
+          </li>
+          <li class="work-item" data-cite-type="secondary">
+            <span class="cite-badge cite-secondary">Archive Data</span>
+            <p>
+              “Power &amp; Persecution: Race &amp; Gender in the Salem Witch Trials.” <em>Massachusetts Archives Digital Repository</em>,
+              <a href="https://digitalarchives.sec.state.ma.us/power-and-persecution/" target="_blank" rel="noopener noreferrer">digitalarchives.sec.state.ma.us/power-and-persecution/</a>.
+            </p>
+          </li>
+          <li class="work-item" data-cite-type="primary">
+            <span class="cite-badge cite-primary">Primary Source</span>
+            <p>
+              “SWP No. 094: Rebecca Nurse.” <em>Salem Witch Trials Documentary Archive and Transcription Project</em>, University of Virginia,
+              <a href="https://salem.lib.virginia.edu/n94.html" target="_blank" rel="noopener noreferrer">salem.lib.virginia.edu/n94.html</a>.
+            </p>
+          </li>
+          <li class="work-item" data-cite-type="secondary">
+            <span class="cite-badge cite-secondary">Museum Record</span>
+            <p>
+              “1692 Salem Witch Trials History &amp; Education.” <em>Salem Witch Museum</em>,
+              <a href="https://salemwitchmuseum.com/my-account/history-education/" target="_blank" rel="noopener noreferrer">salemwitchmuseum.com/my-account/history-education/</a>.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Wealth, Land, and Resentment</strong> — Digital Historical Exhibit on the 1692 Salem Witch Trials</p>
+      <p class="footer-sub">Press <kbd>O</kbd> for NHD Poster Board Overview · Press <kbd>?</kbd> for Keyboard Controls</p>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom Exhibit Stepper (Mouse & Keyboard Station Navigator) -->
+  <nav class="stepper-dock" aria-label="Step through exhibit stations">
+    <button type="button" id="step-prev-btn" class="stepper-btn" aria-label="Previous exhibit station (Left Arrow)">
+      <span aria-hidden="true">←</span>
+      <span class="hide-sm">Prev</span>
+    </button>
+    <div class="stepper-status">
+      <span id="stepper-index" class="stepper-index">1 / 8</span>
+      <span id="stepper-title" class="stepper-title">Title, Central Question &amp; Thesis</span>
+    </div>
+    <button type="button" id="step-next-btn" class="stepper-btn" aria-label="Next exhibit station (Right Arrow)">
+      <span class="hide-sm">Next</span>
+      <span aria-hidden="true">→</span>
+    </button>
+  </nav>
+
+  <!-- Native Modal Dialog: Keyboard Shortcuts Guide -->
+  <dialog id="shortcuts-dialog" class="archival-dialog" closedby="any" aria-labelledby="shortcuts-dialog-title">
+    <div class="dialog-head">
+      <h1 id="shortcuts-dialog-title" class="dialog-title">Keyboard &amp; Mouse Controls</h1>
+      <form method="dialog">
+        <button class="dialog-close-btn" value="close" aria-label="Close shortcuts guide" autofocus>✕</button>
+      </form>
+    </div>
+    <p class="dialog-intro">Navigate this digital exhibit hands-free during a presentation or explore interactively with your mouse.</p>
+    <dl class="shortcuts-grid">
+      <div class="shortcut-row"><dt><kbd>←</kbd> / <kbd>→</kbd></dt><dd>Move to previous / next exhibit section</dd></div>
+      <div class="shortcut-row"><dt><kbd>1</kbd> – <kbd>8</kbd></dt><dd>Jump directly to Thesis, Evidence 1–4, Counterargument, Period 2, or Works Cited</dd></div>
+      <div class="shortcut-row"><dt><kbd>O</kbd></dt><dd>Toggle NHD Poster Board Overview mode</dd></div>
+      <div class="shortcut-row"><dt><kbd>M</kbd></dt><dd>Cycle Salem Village Map filter layers</dd></div>
+      <div class="shortcut-row"><dt><kbd>Tab</kbd> / <kbd>Enter</kbd></dt><dd>Focus and inspect map pins, chart bars, and primary source clues</dd></div>
+      <div class="shortcut-row"><dt><kbd>Esc</kbd></dt><dd>Close modal or exit Poster Overview mode</dd></div>
+      <div class="shortcut-row"><dt><kbd>?</kbd></dt><dd>Open or close this keyboard shortcuts guide</dd></div>
+    </dl>
+    <form method="dialog" class="dialog-foot">
+      <button class="action-btn action-btn-primary" value="done">Got It</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
